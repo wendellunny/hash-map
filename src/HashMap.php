@@ -10,7 +10,7 @@ class HashMap
     public function __construct()
     {
         for ($i = 0; $i < static::BUCKETS_QUANTITY; $i++) {
-            $buckets[$i] = [];
+            $this->buckets[$i] = [];
         }
     }
 
@@ -25,13 +25,13 @@ class HashMap
     {
         $hash = $this->hash($key);
 
-        foreach($this->buckets[$hash] as $bucket) {
-            if (!isset($bucket[0])) {
+        foreach($this->buckets[$hash] as $item) {
+            if (!isset($item[0])) {
                 return null;
             }
 
-            if($bucket[0] === $key) {
-                return $bucket[1];
+            if($item[0] === $key) {
+                return $item[1];
             }
         } 
 
